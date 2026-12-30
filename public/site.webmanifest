@@ -1,0 +1,15 @@
+{
+  "name": "ConsultingEdge",
+  "short_name": "ConsultingEdge",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

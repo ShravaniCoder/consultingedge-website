@@ -1,0 +1,54 @@
+Options -Indexes
+ErrorDocument 404 /404.html
+AddType image/webp .webp
+AddType font/woff2 .woff2
+AddType application/manifest+json .webmanifest
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://consultingedge.in%{REQUEST_URI} [R=301,L]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://consultingedge.in%{REQUEST_URI} [R=301,L]
+
+# Spam URLs injected into the old site: tell search engines they are gone for good.
+RewriteRule ^item/ - [G]
+RewriteRule ^sitemap-\d+\.xml$ - [G]
+
+# Old addresses
+RewriteRule ^about/?$ /about-us/ [R=301,L]
+RewriteRule ^wp-content/uploads/2022/03/01-Mumbai-Tribunal.*\.pdf$ /publications/mumbai-tribunal-advance-development-rights.pdf [R=301,L]
+RewriteRule ^wp-content/uploads/2022/03/02-MSME-Definition.*\.pdf$ /publications/msme-definition-update.pdf [R=301,L]
+RewriteRule ^wp-content/uploads/2022/03/03-CBDT-Extends.*\.pdf$ /publications/cbdt-extends-due-date.pdf [R=301,L]
+RewriteRule ^wp-content/uploads/2022/03/04-40th-GST.*\.pdf$ /publications/40th-gst-council-meeting.pdf [R=301,L]
+RewriteRule ^wp-content/uploads/2022/03/05-AAR-reject.*\.pdf$ /publications/aar-tiger-global.pdf [R=301,L]
+RewriteRule ^wp-content/uploads/2022/03/06-MSME-Stimulus.*\.pdf$ /publications/msme-stimulus-package.pdf [R=301,L]
+RewriteRule ^wp-content/uploads/2022/03/07-CBDT-Clarification.*\.pdf$ /publications/cbdt-residential-status.pdf [R=301,L]
+RewriteRule ^wp-content/uploads/2022/03/08-GST-on-Directors.*\.pdf$ /publications/gst-directors-remuneration.pdf [R=301,L]
+RewriteRule ^wp-content/uploads/2022/03/09-GST-Update.*\.pdf$ /publications/gst-refund-timelines.pdf [R=301,L]
+RewriteRule ^wp-content/uploads/2022/03/10-39th-GST.*\.pdf$ /publications/39th-gst-council-meeting.pdf [R=301,L]
+RewriteRule ^wp-content/uploads/2022/03/11-Budget.*\.pdf$ /publications/budget-2020-21.pdf [R=301,L]
+RewriteRule ^wp-content/uploads/2022/03/12-GST-Audit.*\.pdf$ /publications/gst-audit-2018-19.pdf [R=301,L]
+RewriteRule ^wp-content/uploads/2022/03/13-FM-Announcements.*\.pdf$ /publications/fm-announcements-covid-19.pdf [R=301,L]
+</IfModule>
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript image/svg+xml application/xml
+</IfModule>
+
+<IfModule mod_headers.c>
+Header set X-Content-Type-Options "nosniff"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+Header set X-Frame-Options "SAMEORIGIN"
+<FilesMatch "\.html$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+<FilesMatch "\.(webp|png|jpg|svg|pdf)$">
+Header set Cache-Control "public, max-age=2592000"
+</FilesMatch>
+<FilesMatch "-[A-Za-z0-9_-]{8}\.(js|css|woff2)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+</IfModule>

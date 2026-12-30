@@ -21,7 +21,7 @@ export const company = {
   social: [
     { id: 'facebook', label: 'ConsultingEdge on Facebook', href: 'https://www.facebook.com/IndiaConsultingEdge/' },
     { id: 'instagram', label: 'ConsultingEdge on Instagram', href: 'https://www.instagram.com/consultingedge/' },
-    { id: 'linkedin', label: 'Keval on LinkedIn', href: 'https://in.linkedin.com/in/keval-shah-b3938b11b' },
+    { id: 'linkedin', label: 'Keval on LinkedIn', href: 'https://www.linkedin.com/company/consultingedge/' },
   ],
 }
 

@@ -16,7 +16,7 @@ export default function Testimonials() {
   }
 
   return (
-    <div className="flex flex-col-reverse gap-12 lg:flex-col lg:gap-16">
+    <div className="flex flex-col-reverse gap-6 lg:flex-col lg:gap-9">
       <div className="grid items-end">
         {testimonials.map((t, i) => (
           <blockquote
@@ -24,9 +24,9 @@ export default function Testimonials() {
             role="tabpanel"
             id={`quote-${i}`}
             aria-labelledby={`quote-tab-${i}`}
-            className={`col-start-1 row-start-1 self-start transition-[opacity,transform,visibility] duration-700 ease-arc ${i === active ? '' : 'invisible translate-y-6 opacity-0'}`}
+            className={`col-start-1 row-start-1 self-start transition-[opacity,transform,visibility] duration-700 ease-arc ${i === active ? '' : 'invisible translate-y-6 opacity-0 max-lg:hidden'}`}
           >
-            <p className={`max-w-6xl tracking-[-0.02em] text-ink ${t.quote.length > 500 ? 'text-xl leading-normal lg:text-[1.75rem] lg:leading-[1.4]' : 'text-xl leading-normal sm:text-2xl lg:text-[2.3rem] lg:leading-[1.28]'}`}>“{t.quote}”</p>
+            <p className={`max-w-4xl text-ink ${t.quote.length > 500 ? 'text-lg leading-relaxed lg:text-xl lg:leading-relaxed' : 'text-lg leading-relaxed sm:text-xl lg:text-2xl lg:leading-[1.55]'}`}>“{t.quote}”</p>
           </blockquote>
         ))}
       </div>
@@ -41,11 +41,11 @@ export default function Testimonials() {
             aria-controls={`quote-${i}`}
             tabIndex={i === active ? 0 : -1}
             onClick={() => setActive(i)}
-            className={`relative flex flex-col border-t border-ink/20 py-4 text-left transition-colors ${i === active ? 'text-brand' : 'text-ink hover:text-brand'}`}
+            className={`relative flex flex-col border-t border-ink/20 py-3 text-left transition-colors ${i === active ? 'text-brand' : 'text-ink hover:text-brand'}`}
           >
             {i === active && <motion.span layoutId="quote-marker" className="absolute inset-x-0 -top-px h-0.5 bg-brand" transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }} />}
             <span className="block text-lg font-semibold">{t.name}</span>
-            <span className="block text-base leading-snug text-steel">{t.role}</span>
+            <span className="block text-[0.9375rem] leading-snug text-steel">{t.role}</span>
           </button>
         ))}
       </div>

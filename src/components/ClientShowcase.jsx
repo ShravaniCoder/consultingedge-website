@@ -72,8 +72,8 @@ export default function ClientShowcase() {
   }, [running, active])
 
   return (
-    <section ref={root} aria-labelledby="clients" className="on-ink overflow-hidden py-20 lg:py-28">
-      <div className="wrap mb-12 flex items-end justify-between gap-6 lg:mb-16">
+    <section ref={root} aria-labelledby="clients" className="on-ink overflow-hidden py-11 lg:py-16">
+      <div className="wrap mb-7 flex items-end justify-between gap-6 lg:mb-9">
         <h2 id="clients" className="h-section">Clients we have worked with</h2>
         <button type="button" onClick={() => setPaused((v) => !v)} aria-label={paused ? 'Play client logos' : 'Pause client logos'} className="grid size-12 shrink-0 place-items-center rounded-full bg-white/12 transition-colors duration-300 hover:bg-white hover:text-ink motion-reduce:hidden">
           {paused ? <Play size={19} aria-hidden="true" /> : <Pause size={19} aria-hidden="true" />}
@@ -81,7 +81,7 @@ export default function ClientShowcase() {
       </div>
 
       <motion.div initial="shut" animate={seen ? 'open' : undefined} className="items-center gap-10 lg:flex lg:pl-[clamp(1.25rem,4vw,4rem)] 2xl:pl-[max(4rem,calc(50vw-42rem))]">
-        <div aria-hidden="true" className="relative mx-auto mb-12 aspect-square w-[min(82vw,22rem)] shrink-0 lg:mx-0 lg:mb-0 lg:w-[clamp(20rem,31vw,30rem)]">
+        <div aria-hidden="true" className="relative mx-auto mb-8 aspect-square w-[min(82vw,22rem)] shrink-0 lg:mx-0 lg:mb-0 lg:w-[clamp(20rem,31vw,30rem)]">
           <svg viewBox="0 0 100 100" fill="none" strokeWidth="9" className="absolute inset-0 size-full">
             <path d={ring} className="stroke-white/15" />
             <path key={`${active.logo}-${running}`} d={ring} pathLength="1" className={`stroke-brand ${running ? 'ring-time' : ''}`} />

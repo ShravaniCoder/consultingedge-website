@@ -14,7 +14,7 @@ export default function PracticeStage() {
   return (
     <motion.div className="grid lg:grid-cols-12 lg:gap-x-10" onViewportEnter={() => setNear(true)} viewport={{ once: true, margin: '600px 0px' }}>
       <div className="hidden lg:col-span-5 lg:block">
-        <div className="frame sticky top-24 h-[calc(100svh-7.5rem)] max-h-[46rem] bg-ink" aria-hidden="true">
+        <div className="frame sticky top-24 h-[calc(100svh-7.5rem)] max-h-[36rem] bg-ink" aria-hidden="true">
           {practices.map((p, i) => (
             <img
               key={p.id}
@@ -34,15 +34,15 @@ export default function PracticeStage() {
             key={p.id}
             onViewportEnter={() => setActive(i)}
             viewport={{ margin: '-50% 0px -50% 0px' }}
-            className="flex flex-col justify-center pb-16 last:pb-0 lg:min-h-[78svh] lg:py-12 lg:last:pb-12"
+            className="flex flex-col justify-center pb-9 last:pb-0 lg:min-h-[62svh] lg:py-6 lg:last:pb-6"
           >
-            <FrameImage name={p.image} alt={p.alt} sizes="100vw" className="mb-7 aspect-[4/3] lg:hidden" />
-            <h3 className="text-[clamp(2rem,3.6vw,3.5rem)] leading-none tracking-[-0.03em]">{p.title}</h3>
+            <FrameImage name={p.image} alt={p.alt} sizes="100vw" className="mb-5 aspect-[4/3] lg:hidden" />
+            <h3 className="text-[clamp(1.6rem,2.5vw,2.25rem)] leading-none tracking-[-0.02em]">{p.title}</h3>
             <p className="lead mt-4 max-w-lg text-steel">{p.text}</p>
-            <ul className="mt-8 border-t border-line">
+            <ul className="mt-5 border-t border-line">
               {servicesIn(p.id).map((s) => (
                 <li key={s.slug} className="border-b border-line">
-                  <Link to={servicePath(s.slug)} className="group flex min-h-14 items-center justify-between gap-4 py-2 text-lg font-medium text-ink transition-[padding,color] duration-500 ease-arc hover:pl-3 hover:text-brand">
+                  <Link to={servicePath(s.slug)} className="group flex min-h-12 items-center justify-between gap-4 py-2 text-lg font-medium text-ink transition-[padding,color] duration-500 ease-arc hover:pl-3 hover:text-brand">
                     {s.title}
                     <ArrowRight size={19} aria-hidden="true" className="shrink-0 text-brand" />
                   </Link>

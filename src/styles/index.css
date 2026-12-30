@@ -1,15 +1,15 @@
 @import 'tailwindcss' source('../');
 
 @font-face {
-  font-family: 'Instrument Sans';
-  src: url('@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2') format('woff2');
+  font-family: 'Figtree';
+  src: url('../assets/fonts/figtree-latin-wght-normal.woff2') format('woff2');
   font-weight: 400 700;
   font-display: swap;
 }
-@font-face { font-family: 'Instrument Fallback'; src: local('Arial'); size-adjust: 99%; }
+@font-face { font-family: 'Figtree Fallback'; src: local('Arial'); size-adjust: 97%; }
 
 @theme {
-  --font-sans: 'Instrument Sans', 'Instrument Fallback', system-ui, sans-serif;
+  --font-sans: 'Figtree', 'Figtree Fallback', system-ui, sans-serif;
   /* Ink and brand red are the two logo colours. Red is the accent: buttons, highlights, small marks. Never a section background. */
   --color-brand: #c30118;
   --color-ink: #33373c;
@@ -18,6 +18,12 @@
   --color-line: #d6d8da;
   --color-charcoal: #33373c;
   --color-steel: #5a5f66;
+  /* Type runs one step smaller than Tailwind's defaults. Titles use .h-page, .h-section and .h-item below. */
+  --text-lg: 1.0625rem;
+  --text-xl: 1.1875rem;
+  --text-2xl: 1.375rem;
+  --text-3xl: 1.625rem;
+  --text-4xl: 1.875rem;
   --radius-xl: 0.25rem;
   --radius-2xl: 0.25rem;
   --radius-3xl: 0.25rem;
@@ -25,9 +31,9 @@
 }
 
 @layer base {
-  html { scroll-padding-top: 6.5rem; -webkit-text-size-adjust: 100%; }
-  body { @apply bg-ivory font-sans text-charcoal antialiased; font-size: 1.0625rem; line-height: 1.6; overflow-x: clip; }
-  h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; word-spacing: 0.04em; line-height: 1.04; text-wrap: balance; color: var(--heading, var(--color-ink)); }
+  html { scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-ivory font-sans text-charcoal antialiased; font-size: 1rem; line-height: 1.65; overflow-x: clip; }
+  h1, h2, h3 { font-weight: 600; letter-spacing: -0.015em; line-height: 1.12; text-wrap: balance; color: var(--heading, var(--color-ink)); }
   p { text-wrap: pretty; }
   :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
   ::selection { background: var(--color-brand); color: #fff; }
@@ -38,11 +44,11 @@
 
 @layer components {
   .wrap { width: 100%; max-width: 92rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 4rem); }
-  .section { padding-block: clamp(5rem, 10vw, 10rem); }
-  .h-page { font-size: clamp(2.6rem, 5.6vw, 5.8rem); line-height: 1; letter-spacing: -0.035em; }
-  .h-section { font-size: clamp(2.2rem, 4.6vw, 4.5rem); line-height: 1.02; letter-spacing: -0.033em; }
-  .h-item { font-size: clamp(1.35rem, 1.75vw, 1.7rem); line-height: 1.15; }
-  .lead { font-size: clamp(1.15rem, 1.45vw, 1.4rem); line-height: 1.5; }
+  .section { padding-block: clamp(2.75rem, 5vw, 4.75rem); }
+  .h-page { font-size: clamp(2.1rem, 4vw, 3.75rem); line-height: 1.08; letter-spacing: -0.022em; }
+  .h-section { font-size: clamp(1.7rem, 2.9vw, 2.75rem); line-height: 1.12; letter-spacing: -0.02em; }
+  .h-item { font-size: clamp(1.15rem, 1.4vw, 1.3rem); line-height: 1.25; }
+  .lead { font-size: clamp(1.05rem, 1.25vw, 1.175rem); line-height: 1.6; }
   .on-ink { @apply bg-ink text-white; --heading: #fff; }
 
   /* The one photo shape. Cards, fields and photos share the same fine corner (see --radius-* above). */
@@ -64,7 +70,7 @@
   .link { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat; padding-bottom: 3px; transition: background-size 0.4s var(--ease-arc); }
   @media (hover: hover) { .link:hover { background-size: 0 1.5px; background-position: 100% 100%; } }
 
-  .field { @apply mt-2 w-full rounded-xl border border-transparent bg-silver px-4 py-3.5 text-lg text-charcoal transition-colors placeholder:text-steel hover:border-line focus:border-ink focus:bg-white focus:outline-none; }
+  .field { @apply mt-1.5 min-h-12 w-full rounded-xl border border-line bg-silver px-3.5 py-2.5 text-base text-charcoal transition-colors placeholder:text-steel hover:border-steel focus:border-ink focus:bg-white focus:outline-none; }
   .field[aria-invalid='true'] { border-color: var(--color-brand); }
 
   /* A card whose arrow button is a circle that grows to fill it. */
@@ -96,7 +102,7 @@
    Its proportions, as fractions of the mark's width: height .6526, round centre at (.35, .3247), radius .2043.
    The home hero uses them to set a photograph exactly inside the C, then opens that circle to the full screen. */
 @property --grow { syntax: '<number>'; inherits: true; initial-value: 1; }
-.lens-stage { --h: max(100svh, 42rem); --w: min(100vw - 2.5rem, 27rem); --mx: 1.25rem; --my: calc(var(--h) - var(--w) * 0.6526 - 2.5rem); min-height: var(--h); }
+.lens-stage { --h: max(100svh, 42rem); --w: min(100vw - 2.5rem, 27rem, (var(--h) - 27.5rem) / 0.6526); --mx: 1.25rem; --my: calc(var(--h) - var(--w) * 0.6526 - 2.5rem); min-height: var(--h); }
 @media (min-width: 40rem) { .lens-stage { --mx: 4vw; --w: min(92vw, 44rem, (var(--h) - 26rem) / 0.6526); } }
 /* Phones held sideways: beside the title instead of under it. */
 @media (min-width: 40rem) and (max-width: 63.99rem) and (max-height: 37.5rem) { .lens-stage { --h: max(100svh, 26rem); --mx: 63vw; --w: 33vw; --my: 8rem; } }

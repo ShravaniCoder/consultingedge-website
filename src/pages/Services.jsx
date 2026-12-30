@@ -16,14 +16,14 @@ const tiles = {
 export default function Services() {
   return (
     <>
-      <section className="wrap grid pt-32 lg:min-h-[min(52rem,100svh)] lg:grid-cols-12 lg:gap-x-10 lg:pt-28">
-        <div className="flex flex-col justify-end pb-12 lg:col-span-7 lg:pt-12 lg:pb-8">
-          <Headline lines={['Sixteen services,', 'from first registration', 'to final appeal']} className="lg:!text-[clamp(3rem,4.9vw,5rem)]" />
-          <nav aria-label="Practices" className="mt-10 lg:mt-14">
-            <ul className="flex flex-wrap gap-2.5">
+      <section className="wrap grid pt-26 lg:min-h-[min(36rem,85svh)] lg:grid-cols-12 lg:gap-x-10 lg:pt-28">
+        <div className="flex flex-col justify-center pb-7 lg:col-span-7 lg:pb-0">
+          <Headline lines={['Sixteen services,', 'from first registration', 'to final appeal']} />
+          <nav aria-label="Practices" className="mt-6 lg:mt-8">
+            <ul className="flex flex-wrap gap-2">
               {practices.map((p) => (
                 <li key={p.id}>
-                  <a href={`#${p.id}`} className="inline-flex min-h-12 items-center gap-2.5 rounded-full border border-ink/25 px-5 font-medium text-ink transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-white">
+                  <a href={`#${p.id}`} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-ink/25 px-4 font-medium text-ink transition-colors duration-300 hover:border-ink hover:bg-ink hover:text-white">
                     {p.title}<ArrowDown size={17} aria-hidden="true" />
                   </a>
                 </li>
@@ -37,9 +37,9 @@ export default function Services() {
       {practices.map((practice, index) => {
         const tile = tiles[practice.id]
         return (
-          <section key={practice.id} id={practice.id} aria-labelledby={`${practice.id}-title`} className={`scroll-mt-0 py-20 lg:py-28 ${index === 0 ? 'lg:pt-36' : ''}`}>
+          <section key={practice.id} id={practice.id} aria-labelledby={`${practice.id}-title`} className={`scroll-mt-0 py-6 lg:py-8 ${index === 0 ? 'pt-11 lg:pt-16' : ''} ${index === practices.length - 1 ? 'pb-11 lg:pb-18' : ''}`}>
             <div className="wrap">
-              <div className="mb-10 grid items-end gap-4 lg:mb-14 lg:grid-cols-2 lg:gap-10">
+              <div className="mb-5 grid items-end gap-2 lg:mb-8 lg:grid-cols-2 lg:gap-10">
                 <h2 id={`${practice.id}-title`} className="h-section">{practice.title}</h2>
                 <p className="lead max-w-md text-steel lg:justify-self-end">{practice.text}</p>
               </div>
@@ -48,7 +48,7 @@ export default function Services() {
                   <li key={s.slug}><Reveal delay={(i % 4) * 0.06} className="h-full"><ServiceCard service={s} /></Reveal></li>
                 ))}
                 <li className={tile.className}>
-                  <FrameImage name={practice.image} alt={practice.alt} sizes="(min-width: 1024px) 48vw, 100vw" className="h-full min-h-72" />
+                  <FrameImage name={practice.image} alt={practice.alt} sizes="(min-width: 1024px) 48vw, 100vw" className="h-full min-h-56" />
                 </li>
               </ul>
             </div>

@@ -30,14 +30,14 @@ export default function LensHero() {
           <motion.div className="absolute inset-0 bg-ink" style={{ opacity: reduced ? 0 : shade }} />
         </motion.div>
         <motion.div style={reduced ? undefined : { opacity: titleOpacity, y: titleY }} className="wrap relative flex h-full flex-col pt-28 lg:justify-center lg:pt-20">
-          <Headline lines={['Tax, audit and', 'compliance advice', 'for businesses', 'in India']} className="!text-[clamp(1.95rem,10vw,3.2rem)] lg:!text-[clamp(2.7rem,4.7vw,5.2rem)]" />
+          <Headline lines={['Tax, audit and', 'compliance advice', 'for businesses', 'in India']} className="!text-[clamp(1.75rem,8.4vw,2.7rem)] lg:!text-[clamp(2.3rem,3.8vw,4rem)]" />
           <div className="mt-8 flex flex-wrap gap-3 lg:mt-12">
             <Button to="/contact/">Contact us</Button>
             <Button to="/services/" variant="line" icon={null}>See our services</Button>
           </div>
         </motion.div>
         <motion.div style={reduced ? undefined : { opacity: introOpacity, y: introY }} className="pointer-events-none absolute inset-0 flex items-center text-white motion-reduce:bg-ink motion-reduce:static motion-reduce:py-20">
-          <p className="wrap text-[clamp(1.75rem,4.2vw,4.2rem)] leading-[1.1] tracking-[-0.035em]">
+          <p className="wrap text-[clamp(1.4rem,2.9vw,2.75rem)] leading-[1.1] tracking-[-0.02em]">
             <span className="block max-w-[21em]">ConsultingEdge is a Mumbai firm of accountants and lawyers. We handle advisory, compliance, audit, training and litigation support, so you can run the business.</span>
           </p>
         </motion.div>

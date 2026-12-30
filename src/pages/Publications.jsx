@@ -17,18 +17,18 @@ export default function Publications() {
 
   return (
     <>
-      <section className="relative overflow-hidden pt-32 pb-6 lg:pt-44 lg:pb-20">
-        <div className="wrap grid items-center gap-12 lg:grid-cols-12 lg:gap-x-10">
+      <section className="relative overflow-hidden pt-26 lg:pt-32">
+        <div className="wrap grid items-center gap-7 lg:grid-cols-12 lg:gap-x-10">
           <div className="lg:col-span-7">
             <Headline lines={['Notes on GST,', 'direct tax and', 'budget policy']} />
-            <p className="lead mt-8 max-w-xl text-steel">Our alerts, articles and webinar decks from 2020, free to read and download.</p>
+            <p className="lead mt-4 max-w-xl text-steel">Our alerts, articles and webinar decks from 2020, free to read and download.</p>
           </div>
-          <FrameImage name="newspaper" alt="Person in a suit reading the business section of a newspaper" accent priority sizes="(min-width: 1024px) 40vw, 100vw" position="25% 50%" className="aspect-[5/4] lg:col-span-5 lg:aspect-square" />
+          <FrameImage name="newspaper" alt="Person in a suit reading the business section of a newspaper" accent priority sizes="(min-width: 1024px) 40vw, 100vw" position="25% 50%" className="aspect-[5/4] lg:col-span-5 lg:aspect-[4/3]" />
         </div>
       </section>
 
-      <section className="wrap py-14 lg:py-20" aria-label="Publications">
-        <div className="mb-8 grid items-end gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
+      <section className="wrap py-9 lg:py-14" aria-label="Publications">
+        <div className="mb-5 grid items-end gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
           <div role="group" aria-label="Filter by topic" className="flex flex-wrap gap-2">
             {['All', ...topics].map((t) => (
               <button key={t} type="button" aria-pressed={t === topic} onClick={() => setTopic(t)} className="min-h-11 rounded-full border border-ink/25 px-5 font-medium transition-colors duration-300 hover:border-ink hover:text-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white">
@@ -43,7 +43,7 @@ export default function Publications() {
           </label>
         </div>
         <h2 className="sr-only">Results</h2>
-        <p role="status" className="mb-5 text-steel">{results.length} {results.length === 1 ? 'publication' : 'publications'}</p>
+        <p role="status" className="mb-3 text-steel">{results.length} {results.length === 1 ? 'publication' : 'publications'}</p>
         <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
           <AnimatePresence initial={false} mode="popLayout">
             {results.map((p) => (
@@ -54,12 +54,12 @@ export default function Publications() {
           </AnimatePresence>
         </ul>
         {results.length === 0 && (
-          <div className="py-14">
+          <div className="py-8">
             <p className="h-item font-semibold text-ink">Nothing matches that search.</p>
             <button type="button" onClick={() => { setQuery(''); setTopic('All') }} className="link mt-3 font-semibold text-brand">Show all publications</button>
           </div>
         )}
-        <p className="mt-10 max-w-2xl text-steel">These notes describe the law on the date they were written, and rules have changed since. Please check the current position with us before acting on them.</p>
+        <p className="mt-7 max-w-2xl text-steel">These notes describe the law on the date they were written, and rules have changed since. Please check the current position with us before acting on them.</p>
       </section>
     </>
   )

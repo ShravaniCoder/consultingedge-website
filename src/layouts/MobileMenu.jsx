@@ -35,7 +35,7 @@ export default function MobileMenu({ open, onClose }) {
             <ul>
               {navigation.map((item, i) => (
                 <motion.li key={item.to} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12 + i * 0.05, duration: 0.5, ease }} className="border-b border-white/20">
-                  <NavLink to={item.to} end={item.to === '/'} onClick={onClose} className="block py-4 text-4xl font-medium tracking-[-0.04em] aria-[current=page]:underline aria-[current=page]:decoration-brand aria-[current=page]:decoration-4 aria-[current=page]:underline-offset-8">
+                  <NavLink to={item.to} end={item.to === '/'} onClick={onClose} className="block py-4 text-4xl font-medium tracking-[-0.02em] aria-[current=page]:underline aria-[current=page]:decoration-brand aria-[current=page]:decoration-4 aria-[current=page]:underline-offset-8">
                     {item.label}
                   </NavLink>
                 </motion.li>

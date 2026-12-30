@@ -7,7 +7,7 @@ export default function ScrubText({ as: Tag = 'p', children, className }) {
   useScrollScene(ref, (gsap, el) => {
     gsap.fromTo(
       el.querySelectorAll('span'),
-      { opacity: 0.68 }, // faintest value that keeps large text at 3:1 on every background
+      { opacity: 0.74 }, // faintest value that keeps this text at 4.5:1 on every background
       { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 55%', scrub: 0.4 } },
     )
   })
